@@ -1,0 +1,34 @@
+# Symbol Forest: Multimodal Embedding Vector Correspondences
+
+I've always been a bit awestruck regarding how large language models work with embedding vectors for information retrieval. Specifially, I found the visual/geometric representation of them mysterious. I wonder how it's even possible to represent such ambigious semantic information, when as humans we often struggle to define properties of associated to art?
+
+When you upload any type of file to an AI provider, often it will undergo an embedding process. The piece of data (once tokenized) gets transformed into a "point" in 768 dimensional space. Plainly, the output is a 1 row, 768 column vector of floating point numbers.
+
+These embeddings are usually not analyzed is isolation. They are compared to other vectors and various techniques are used to retrieve the most relevant embeddings. Often this is an optimization problem balancing "similarity" and "novelty." The most relevant vectors are returned and provided as context for the model to generate an informed response. The most common thing to see out in the wild is the use of cosine similarity. As in, you see how "parallel" the two vectors are and assign a score and rank the results. In the code, I provide some comments explaining this further.
+
+It is to be noted that retrieval augmented generation (RAG) this is just one use of vector embedidngs. Embeddings are used as part of the model training process as well. Intrestingly,
+in representation learning , models tend to actually "diffuse' the information across the vector versus taking a typical granular approach when comparing to human knowledge creation. See this paper on [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) for more information.
+
+The embeddings are computed via an Ollama api call. I used the [EmbeddingGemma 2](https://arxiv.org/abs/2610.37364) model. From my testing, this can be done locally, but only for text if you're using Ollama.
+
+## Inspiration
+
+
+### Results
+
+I learned:
+    - Wayyy more about creating matplotlib plots quickly within my code.
+    - The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation.
+    - Everything is a matrix.
+
+### How to Run
+
+
+
+#### Future Directions
+- Explore other types of distance or rephrase the problem in terms of set theory in order to the use the Jacard index or Otsuka–Ochiai coefficient.
+- Do cluster analysis
+- Try with music scores from the IMSLP (International Music Score Library) database
+
+#### Misc.
+If you notice any mistakes, feel free to contact me or make a PR. This project was just for fun, but I definitely want to avoid making any outright incorrect statements. Enjoy! 
