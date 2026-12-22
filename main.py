@@ -23,7 +23,7 @@ def load_wav(music_path):
     """Utility function to have the bytes from the wav file available downstream
     """
     # needs to be mono at 16 kHz, max
-    # however, there's a chance this isn't needed because gemma embedding model preprocesseses it 
+    # however, there's a chance this isn't needed because gemma embedding model preprocesseses it
     return subprocess.run(
         ["ffmpeg", "-v", "error", "-i", music_path, "-t", "30", "-ac", "1", "-ar", "16000", "-f", "wav", "-"],
         capture_output=True, check=True,
@@ -49,13 +49,16 @@ def calculate_local_distance(vector_a, vector_b):
     # i'm considering the scale of the vectors
     # so i'm choosing not to normalize
     local_distances = []
-    # emphasizing we are doing a component wise calculation
+    # we are doing a component wise calculation
     for j in range(0, 768):
         component_distance = np.abs(vector_a[j] - vector_b[j])
         local_distances.append(component_distance)
     return local_distances
 
 def calculate_cosine_similarity(vector_a, vector_b):
+    """This function is not used, but keeping it here as a valauble reference
+    of the typical use of the cosine similarity technqiue.
+    """
     # serves as upper bound
     normalizing_factor = np.linalg.norm(vector_a) * np.linalg.norm(vector_b)
 
@@ -69,7 +72,7 @@ def calculate_cosine_similarity(vector_a, vector_b):
     similarity = np.dot(vector_a, vector_b) / normalizing_factor
     # interpreting the similarity score as a distance
     # 0 (colinear/same dir.), 1 (orthogonal), 2 (colinear/ opposite dirs.)
-    # cosine_distance = 1 - similarity
+    cosine_distance = 1 - similarity
     return similarity
 
 def run():
@@ -77,7 +80,8 @@ def run():
     audio_data = load_wav("data/Claude_Debussy_Clair_de_Lune.wav")
 
     # should be noted that there was pretraining data for cross-modality representation
-    # but this is in no way representative of all the data
+    # but this is in no way representative of all the data models will encounter
+    # so I think it's still a worthy exercise
     request = requests.post("http://localhost:11434/api/embed",
                     json={"model": "embeddinggemma-2:740m", "input": build_corpus(audio_data)}, )
 
