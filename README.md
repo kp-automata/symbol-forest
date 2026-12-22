@@ -1,4 +1,6 @@
-# Symbol Forest: Multimodal Embedding Vector Correspondences
+# Symbol Forest: Correspondences Between Multimodal Embedding Vectors
+
+## Introduction
 
 I've always been a bit awestruck regarding how large language models work with embedding vectors for information retrieval. Specifially, I found the visual/geometric representation of them mysterious. I wonder how it's even possible to represent such ambigious semantic information, when as humans we often struggle to define properties of associated to art?
 
@@ -14,14 +16,20 @@ The embeddings are computed via an Ollama api call. I used the [EmbeddingGemma 2
 ## Inspiration
 
 
-### Results
+## Results
 
-I learned:
-    - Wayyy more about creating matplotlib plots quickly within my code.
-    - The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation.
-    - Everything is a matrix.
 
-### How to Run
+
+I learned several unexpected things cooking this up.
+
+- The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation. I feel like this problem consistently comes up in any sort of visual representation of complex data.
+
+- Wayyy more about creating matplotlib plots quickly within my code.
+
+- That pretty much everything can be put into a matrix if you try hard enough.
+
+
+## How to Run
 
 
 
@@ -31,4 +39,4 @@ I learned:
 - Try with music scores from the IMSLP (International Music Score Library) database
 
 #### Misc.
-If you notice any mistakes, feel free to contact me or make a PR. This project was just for fun, but I definitely want to avoid making any outright incorrect statements. Enjoy! 
+If you notice any mistakes, feel free to contact me or make a PR. This project was just for fun, but I definitely want to avoid making any outright incorrect statements. Enjoy!
