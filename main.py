@@ -100,7 +100,7 @@ def run():
     # just showing first 5 dims
     print(f"poem embeddings: {first_work[:5]}...")
     print(f"painting embeddings: {second_work[:5]}...")
-    print(f"poem embeddings: {third_work[:5]}...")
+    print(f"song embeddings: {third_work[:5]}...")
 
     # the boat, the water, the lavender haze, the orange sky, the bright streak
     painting_color_scheme = LinearSegmentedColormap.from_list(
@@ -134,7 +134,7 @@ def run():
 
     # compare painting and song
     local_distances = calculate_local_distance(second_work, third_work)
-    local_distances = pd.DataFrame(local_distances)
+    local_distances_df = pd.DataFrame(local_distances)
 
     axes[2].imshow(np.array(local_distances).reshape(-1, 1),
                 cmap=painting_color_scheme, aspect="auto", vmin=0, vmax=local_distances_df.max())
@@ -150,14 +150,14 @@ def run():
 
     # poem
     axes = figure.add_subplot(2, 2, 1)
-    axes.text(0.5, 0.5, poem_input, fontsize=15, bbox={"facecolor": "none", "pad": 20}, family="monospace", ha="center", va="center")
+    title = '\n \n “Correspondances” in Les Fleurs du Mal (1857) by Charles Baudelaire'
+    axes.text(0.5, 0.5, poem_input + title, fontsize=15, bbox={"facecolor": "none", "pad": 20}, family="monospace", ha="center", va="center")
     axes.axis("off")
-    axes.set_title('“Correspondances” in Les Fleurs du Mal (1857) by Charles Baudelaire')
 
     # painting
     axes = figure.add_subplot(2, 2, 2)
     axes.imshow(plt.imread("data/Monet_Impression_Sunrise.jpg"))
-    axes.set_title(r"$\it{Impression, Sunrise} (1873) by Claude Monet")
+    axes.set_title('"Impression, Sunrise" (1873) by Claude Monet', y=-0.1)
     axes.axis("off")
 
     # song
@@ -167,7 +167,7 @@ def run():
     axes.set_xlabel("Time (s)")
     axes.set_ylabel("Frequency (Hz)")
     axes.set_ylim(0, 2500)
-    axes.set_title('Spectrogram of "Clair de Lune" by Claude Debussy')
+    axes.set_title('Spectrogram of "Clair de Lune" by Claude Debussy', y=-0.15)
 
     # unified "polar plot" comparison, mostly for aesthetic reasons
     # i think it looks interesting instead of a typical 3d gizmo plot
