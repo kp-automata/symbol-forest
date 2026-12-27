@@ -49,16 +49,23 @@ Or just use `pip`
 ```
 pip install uv
 ```
-Then do `uv sync` to install the needed packages.
+Then, do `uv sync` to install the needed packages.
 
-Finally, to run the program just do
+```
+uv sync
+```
+
+Make sure you have [ollama](https://docs.ollama.com/quickstart) set up and have the embedding model downloaded locally.
+
+```
+ollama pull embeddinggemma-2:740m
+```
+
+Finally, to run the program just run
 ```
 uv run main.py
 ```
 The output will be matplotlib pyplots into the `output` directory.
-
-#### Environment Variables
-`OLLAMA_API_KEY`: To make the HTTP request to `embeddinggemma-2`ollama endpoint.
 
 #### Future Directions
 - Explore other types of distance or rephrase the problem in terms of set theory in order to the use the Jacard index or Otsuka–Ochiai coefficient.
