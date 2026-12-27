@@ -1,7 +1,16 @@
 # Symbol Forest: Correspondences Between Multimodal Embedding Vectors
 
-
-
+> Nature is a temple where living pillars\
+> Sometimes unleash a confusion of words;\
+> Man traverses it through forests of symbols\
+> Which observe him with knowing glances.
+>
+> Like extended echoes which mingle far away\
+> In a mysterious and profound unity,\
+> Vast as the night and as light,\
+> Perfumes, colors, and sounds answer each other.
+>
+> — from "Correspondances" in *Les Fleurs du Mal* (1857) by Charles Baudelaire
 
 ## Introduction
 
