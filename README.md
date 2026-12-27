@@ -1,8 +1,11 @@
 # Symbol Forest: Correspondences Between Multimodal Embedding Vectors
 
+
+
+
 ## Introduction
 
-I've always been a bit awestruck regarding how large language models work with embedding vectors for information retrieval. Specifially, I found the visual/geometric representation of them mysterious. I wonder how it's even possible to represent such ambigious semantic information, when as humans we often struggle to define properties of associated to art?
+I've always been a bit mystified regarding how large language models work with embedding vectors for information retrieval. Specifially, I found the visual/geometric representation of them mysterious. I wonder how it's even possible to represent such ambigious semantic information, when as humans we often struggle to define properties of associated to art?
 
 When you upload any type of file to an AI provider, often it will undergo an embedding process. The piece of data (once tokenized) gets transformed into a "point" in 768 dimensional space. Plainly, the output is a 1 row, 768 column vector of floating point numbers.
 
@@ -19,7 +22,6 @@ The embeddings are computed via an Ollama api call. I used the [EmbeddingGemma 2
 ## Results
 
 
-
 I learned several unexpected things cooking this up.
 
 - The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation. I feel like this problem consistently comes up in any sort of visual representation of complex data.
@@ -28,14 +30,30 @@ I learned several unexpected things cooking this up.
 
 - That pretty much everything can be put into a matrix if you try hard enough.
 
-
 ## How to Run
+If you do not already have `uv` installed, you can install directly from astral with `curl`:
+```
+# Assuming macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+Or just use `pip`
+```
+pip install uv
+```
+Then do `uv sync` to install the needed packages.
 
+Finally, to run the program just do
+```
+uv run main.py
+```
+The output will be matplotlib pyplots into the `output` directory.
 
+#### Environment Variables
+`OLLAMA_API_KEY`: To make the HTTP request to `embeddinggemma-2`ollama endpoint.
 
 #### Future Directions
 - Explore other types of distance or rephrase the problem in terms of set theory in order to the use the Jacard index or Otsuka–Ochiai coefficient.
-- Do cluster analysis
+- Do cluster analysis (t-distributed stochastic neightbor embedding)
 - Try with music scores from the IMSLP (International Music Score Library) database
 
 #### Misc.
