@@ -20,11 +20,13 @@ Upon retrospective analysis, both the symbolist movement and French impressionis
 
 I've always been a bit mystified regarding how large language models work with embedding vectors for information retrieval. Specifically, I found the visual/geometric representation (or lack thereof) of them mysterious. I wonder how it's even possible to represent such ambiguous semantic information, when as humans we often struggle to define properties of associated to art?
 
-## Introduction
+## Background
 
 When you upload any type of file to an AI provider, often it will undergo an embedding process. The piece of data (once tokenized) gets transformed into a "point" in 768 dimensional space. Plainly, the output is a 1 row, 768 column vector of floating point numbers.
 
 These embeddings are usually not analyzed is isolation. They are compared to other vectors and various techniques are used to retrieve the most relevant embeddings. Often this is an optimization problem balancing "similarity" and "novelty." The most relevant vectors are returned and provided as context for the model to generate an informed response. The most common thing to see out in the wild is the use of cosine similarity. As in, you see how "parallel" the two vectors are and assign a score and rank the results. In the code, I provide some comments explaining this further.
+
+## Description of Project 
 
 The embeddings are computed via an Ollama local api call. I used the [EmbeddingGemma 2](https://arxiv.org/abs/2610.37364) model.
 
@@ -32,13 +34,13 @@ The main script uses these embeddings and first calculates a "local distance" be
 
 For the introductory figure, I also included two other representations. There is a spectrogram of `.wav` file of Debussy's Clair de Lune; as well as a radial polar plot of all three works. The polar plot uses the absolute magnitudes of each dimension per work.
 
-It is to be noted that retrieval augmented generation (RAG) this is just one use of vector embedidngs. Embeddings are used as part of the model training process as well. Interestingly, in representation learning , models tend to actually "diffuse' the information across the vector versus taking a typical granular approach when comparing to human knowledge creation. See this paper on [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) for more information.
+It is to be noted that retrieval augmented generation (RAG) this is just one use of vector embedidngs. Embeddings are used as part of the model training process as well. Interestingly, in representation learning, models tend to actually "diffuse' the information across the vector versus taking a typical granular approach when comparing to human knowledge creation. See this paper on [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) for more information.
 
 <img width="1800" height="900" alt="local_distances_rothko_bars" src="https://github.com/user-attachments/assets/50ce9d4d-70ce-4bb7-890f-b3182a227b0f" />
 
 ## Conclusion
 
-I learned several unexpected things when doing this small project. First, the importance of normalization of your data in order to have a meaningful visual representation. Specifically, the colormap palette needed a well thought out mapping such that the output is faithful and there isn't any pseudo-interpolation. I feel like this problem consistently comes up in any sort of visual representation/interpolation of complex data. Sounds boring, but I learned way more about creating matplotlib plots quickly within my code. Most importantly though, pretty much anything can be put into a matrix if you try hard enough.:)
+I learned several unexpected things when doing this small project. First, the importance of normalization of your data in order to have a meaningful visual representation. Specifically, the colormap palette needed a well thought out mapping such that the output is faithful and there isn't any pseudo-interpolation. I feel like this problem consistently comes up in any sort of visual representation/interpolation of complex data. Sounds boring, but I learned way more about creating matplotlib plots quickly within my code. Most importantly though, pretty much anything can be put into a matrix if you try hard enough. :)
 
 ## How to Run
 If you do not already have `uv` installed, you can install directly from astral with `curl`:
