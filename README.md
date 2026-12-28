@@ -28,7 +28,7 @@ These embeddings are usually not analyzed is isolation. They are compared to oth
 
 The embeddings are computed via an Ollama local api call. I used the [EmbeddingGemma 2](https://arxiv.org/abs/2610.37364) model.
 
-The main script uses these embeddings and first calculates a "local distance" between each pair combination. I'm most interested in the structure of the vector, so I actually want to measure the semantic distance between each dimension (usually it's a "global" cosine distance function on the sum of all the dimensions in the vector). I then use matplotlib to
+The main script uses these embeddings and first calculates a "local distance" between each pair combination. I'm most interested in the structure of the vector, so I actually want to measure the semantic distance between each dimension (usually it's a "global" cosine distance function on the sum of all the dimensions in the vector). I then use matplotlib to create an abstract plot with a color legend that corresponds to the distance between each dimension.  
 
 For the introductory figure, I also included two other representations. There is a spectrogram of `.wav` file of Debussy's Clair de Lune; as well as a radial polar plot of all three works. The polar plot uses the absolute magnitudes of each dimension per work.
 
