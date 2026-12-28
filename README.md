@@ -12,9 +12,12 @@
 >
 > — from "Correspondances" in *Les Fleurs du Mal* (1857) by Charles Baudelaire
 
+## Inspiration
+Upon retrospective analysis, both the symbolist movement and French impressionism have been characterized by the intermixing of genre and thus different sensations. One could even say; different modalities. Making comparisons between the pracices
+
 ## Introduction
 
-I've always been a bit mystified regarding how large language models work with embedding vectors for information retrieval. Specifially, I found the visual/geometric representation of them mysterious. I wonder how it's even possible to represent such ambigious semantic information, when as humans we often struggle to define properties of associated to art?
+I've always been a bit mystified regarding how large language models work with embedding vectors for information retrieval. Specifially, I found the visual/geometric representation (or lack thereof) of them mysterious. I wonder how it's even possible to represent such ambigious semantic information, when as humans we often struggle to define properties of associated to art?
 
 When you upload any type of file to an AI provider, often it will undergo an embedding process. The piece of data (once tokenized) gets transformed into a "point" in 768 dimensional space. Plainly, the output is a 1 row, 768 column vector of floating point numbers.
 
@@ -23,15 +26,12 @@ These embeddings are usually not analyzed is isolation. They are compared to oth
 It is to be noted that retrieval augmented generation (RAG) this is just one use of vector embedidngs. Embeddings are used as part of the model training process as well. Intrestingly,
 in representation learning , models tend to actually "diffuse' the information across the vector versus taking a typical granular approach when comparing to human knowledge creation. See this paper on [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) for more information.
 
-The embeddings are computed via an Ollama api call. I used the [EmbeddingGemma 2](https://arxiv.org/abs/2610.37364) model. From my testing, this can be done locally, but only for text if you're using Ollama.
-
-## Inspiration
-
+The embeddings are computed via an Ollama local api call. I used the [EmbeddingGemma 2](https://arxiv.org/abs/2610.37364) model.
 
 ## Results
 
 
-I learned several unexpected things cooking this up.
+I learned several unexpected things when doing this small project
 
 - The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation. I feel like this problem consistently comes up in any sort of visual representation of complex data.
 
@@ -69,7 +69,7 @@ The output will be matplotlib pyplots into the `output` directory.
 
 #### Future Directions
 - Explore other types of distance or rephrase the problem in terms of set theory in order to the use the Jacard index or Otsuka–Ochiai coefficient.
-- Do cluster analysis (t-distributed stochastic neightbor embedding)
+- Do cluster analysis (want to try out t-distributed stochastic neightbor embedding)
 - Try with music scores from the IMSLP (International Music Score Library) database
 
 #### Misc.
