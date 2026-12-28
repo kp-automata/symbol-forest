@@ -7,7 +7,6 @@ import requests
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 
 poem_input = """Nature is a temple where living pillars
 Sometimes unleash a confusion of words;
@@ -102,12 +101,7 @@ def run():
     print(f"painting embeddings: {second_work[:5]}...")
     print(f"song embeddings: {third_work[:5]}...")
 
-    # the boat, the water, the lavender haze, the orange sky, the bright streak
-    painting_color_scheme = LinearSegmentedColormap.from_list(
-        "monet", [ "#0a1e3c", "#3568a5", "#8e90ac", "#e19f76", "#face95"])
-
-    # the darker built-in colormap "bone" also looks very nice, but does not
-    # have the same narrative effect of matching the painting.
+    color_scheme = "bone"
     print("creating plots")
 
     figure, axes = plt.subplots (1, 3, figsize = (18,9), facecolor = "silver", layout="constrained")
@@ -117,7 +111,7 @@ def run():
     local_distances_df = pd.DataFrame(local_distances)
 
     panel = axes[0].imshow(np.array(local_distances).reshape(-1, 1),
-                cmap=painting_color_scheme, aspect="auto", vmin=0, vmax=local_distances_df.max())
+                cmap=color_scheme, aspect="auto", vmin=0, vmax=local_distances_df.max())
     axes[0].set_xticks([])
     axes[0].set_ylabel("Embedding dimension")
     axes[0].set_title("Baudelaire Poem vs. Monet's Impression Sunrise Painting")
@@ -127,7 +121,7 @@ def run():
     local_distances_df = pd.DataFrame(local_distances)
 
     panel = axes[1].imshow(np.array(local_distances).reshape(-1, 1),
-                cmap=painting_color_scheme, aspect="auto", vmin=0, vmax=local_distances_df.max())
+                cmap=color_scheme, aspect="auto", vmin=0, vmax=local_distances_df.max())
     axes[1].set_xticks([])
 
     axes[1].set_title("Baudelaire Poem vs. Debussy's Clair de Lune")
@@ -137,11 +131,11 @@ def run():
     local_distances_df = pd.DataFrame(local_distances)
 
     axes[2].imshow(np.array(local_distances).reshape(-1, 1),
-                cmap=painting_color_scheme, aspect="auto", vmin=0, vmax=local_distances_df.max())
+                cmap=color_scheme, aspect="auto", vmin=0, vmax=local_distances_df.max())
     axes[2].set_xticks([])
     axes[2].set_title("Monet's Impression Sunrise Painting vs. Debussy's Clair de Lune")
 
-    figure.colorbar(panel, ax=axes, location="bottom", aspect=80, label="Distances per dimension (darker = closer)")
+    figure.colorbar(panel, ax=axes, location="bottom", aspect=80, label="Distance per dimension (darker = closer)")
     plt.savefig("output/local_distances_rothko_bars.png")
 
     # second figure starts here
