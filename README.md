@@ -4,7 +4,7 @@
 > Sometimes unleash a confusion of words;\
 > Man traverses it through forests of symbols\
 > Which observe him with knowing glances.
->
+
 > Like extended echoes which mingle far away\
 > In a mysterious and profound unity,\
 > Vast as the night and as light,\
@@ -12,28 +12,30 @@
 >
 > — from "Correspondances" in *Les Fleurs du Mal* (1857) by Charles Baudelaire
 
+<img width="1800" height="1200" alt="correspondences_visuals" src="https://github.com/user-attachments/assets/32106469-b94f-45ee-882c-d7aebee57706" />
+
+
 ## Inspiration
-Upon retrospective analysis, both the symbolist movement and French impressionism have been characterized by the intermixing of genre and thus different sensations. One could even say; different modalities. Making comparisons between the pracices
+Upon retrospective analysis, both the symbolist movement and French impressionism have been characterized by the intermixing of genre and thus different sensations. One could even say; different modalities. Making comparisons between different artistic pracices
+
+I've always been a bit mystified regarding how large language models work with embedding vectors for information retrieval. Specifically, I found the visual/geometric representation (or lack thereof) of them mysterious. I wonder how it's even possible to represent such ambiguous semantic information, when as humans we often struggle to define properties of associated to art?
 
 ## Introduction
-
-I've always been a bit mystified regarding how large language models work with embedding vectors for information retrieval. Specifially, I found the visual/geometric representation (or lack thereof) of them mysterious. I wonder how it's even possible to represent such ambigious semantic information, when as humans we often struggle to define properties of associated to art?
 
 When you upload any type of file to an AI provider, often it will undergo an embedding process. The piece of data (once tokenized) gets transformed into a "point" in 768 dimensional space. Plainly, the output is a 1 row, 768 column vector of floating point numbers.
 
 These embeddings are usually not analyzed is isolation. They are compared to other vectors and various techniques are used to retrieve the most relevant embeddings. Often this is an optimization problem balancing "similarity" and "novelty." The most relevant vectors are returned and provided as context for the model to generate an informed response. The most common thing to see out in the wild is the use of cosine similarity. As in, you see how "parallel" the two vectors are and assign a score and rank the results. In the code, I provide some comments explaining this further.
 
-It is to be noted that retrieval augmented generation (RAG) this is just one use of vector embedidngs. Embeddings are used as part of the model training process as well. Intrestingly,
-in representation learning , models tend to actually "diffuse' the information across the vector versus taking a typical granular approach when comparing to human knowledge creation. See this paper on [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) for more information.
+It is to be noted that retrieval augmented generation (RAG) this is just one use of vector embedidngs. Embeddings are used as part of the model training process as well. Interestingly, in representation learning , models tend to actually "diffuse' the information across the vector versus taking a typical granular approach when comparing to human knowledge creation. See this paper on [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) for more information.
 
 The embeddings are computed via an Ollama local api call. I used the [EmbeddingGemma 2](https://arxiv.org/abs/2610.37364) model.
 
 ## Results
 
+<img width="1800" height="900" alt="local_distances_rothko_bars" src="https://github.com/user-attachments/assets/50ce9d4d-70ce-4bb7-890f-b3182a227b0f" />
 
-I learned several unexpected things when doing this small project
 
-- The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation. I feel like this problem consistently comes up in any sort of visual representation of complex data.
+I learned several unexpected things when doing this small project. First, The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation. I feel like this problem consistently comes up in any sort of visual representation of complex data.
 
 - Wayyy more about creating matplotlib plots quickly within my code.
 
@@ -74,3 +76,6 @@ The output will be matplotlib pyplots into the `output` directory.
 
 #### Misc.
 If you notice any mistakes, feel free to contact me or make a PR. This project was just for fun, but I definitely want to avoid making any outright incorrect statements. Enjoy!
+
+#### Sources
+Cummins, L. (01 Jan. 2006). Debussy and the Fragment. Leiden, The Netherlands: Brill. https://doi.org/10.1163/9789401203340
