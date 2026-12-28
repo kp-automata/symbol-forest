@@ -76,3 +76,5 @@ If you notice any mistakes, feel free to contact me or make a PR. This project w
 Cummins, L. (01 Jan. 2006). Debussy and the Fragment. Leiden, The Netherlands: Brill. https://doi.org/10.1163/9789401203340
 
 Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., Howard-Snyder, W., Chen, K., Kakade, S., Jain, P., & Farhadi, A. (2022). Matryoshka representation learning (arXiv:2205.13147). arXiv. https://doi.org/10.48550/arXiv.2205.13147
+
+Vera, H. S., Dua, S., Andonov, J., Smoot, S., Russo, S., Llanos, I., ... & Seyedhosseini, M. (2026). EmbeddingGemma 2: Unified and efficient multimodal representations. arXiv preprint arXiv:2610.37364.
