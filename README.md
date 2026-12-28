@@ -34,12 +34,7 @@ The embeddings are computed via an Ollama local api call. I used the [EmbeddingG
 
 <img width="1800" height="900" alt="local_distances_rothko_bars" src="https://github.com/user-attachments/assets/50ce9d4d-70ce-4bb7-890f-b3182a227b0f" />
 
-
-I learned several unexpected things when doing this small project. First, The importance of normalization of your data in order to have a meaningful visual represntation. Specifically, the colormap palette needs a well thought out mapping so the output is faithful and there isn't any pseduo-interpolation. I feel like this problem consistently comes up in any sort of visual representation of complex data.
-
-- Wayyy more about creating matplotlib plots quickly within my code.
-
-- That pretty much everything can be put into a matrix if you try hard enough.
+I learned several unexpected things when doing this small project. First, the importance of normalization of your data in order to have a meaningful visual representation. Specifically, the colormap palette needed a well thought out mapping such that the output is faithful and there isn't any pseudo-interpolation. I feel like this problem consistently comes up in any sort of visual representation/interpolation of complex data. Sounds boring, but I learned way more about creating matplotlib plots quickly within my code. Most importantly though, pretty much anything can be put into a matrix if you try hard enough.:)
 
 ## How to Run
 If you do not already have `uv` installed, you can install directly from astral with `curl`:
@@ -79,3 +74,5 @@ If you notice any mistakes, feel free to contact me or make a PR. This project w
 
 #### Sources
 Cummins, L. (01 Jan. 2006). Debussy and the Fragment. Leiden, The Netherlands: Brill. https://doi.org/10.1163/9789401203340
+
+Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., Howard-Snyder, W., Chen, K., Kakade, S., Jain, P., & Farhadi, A. (2022). Matryoshka representation learning (arXiv:2205.13147). arXiv. https://doi.org/10.48550/arXiv.2205.13147
